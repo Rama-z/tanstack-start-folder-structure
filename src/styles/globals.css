@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * ============================================================
+ * globals.css
+ * ============================================================
+ * File ini adalah entry-point utama untuk semua styling global.
+ * Di sini kita:
+ *   1. Import Tailwind CSS (reset, base, utilities, dll)
+ *   2. Import design tokens dari tokens.css
+ *   3. Definisikan base styles global
+ * ============================================================
+ */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+}
