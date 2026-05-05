@@ -14,7 +14,10 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as UsersIndexRouteImport } from './routes/users/index'
+import { Route as TenantsIndexRouteImport } from './routes/tenants/index'
 import { Route as UsersUserIdRouteImport } from './routes/users/$userId'
+import { Route as TenantsTenantSlugRouteImport } from './routes/tenants/$tenantSlug'
+import { Route as TenantsTenantSlugMembersRouteImport } from './routes/tenants/$tenantSlug/members'
 
 const DataFirstRoutingRoute = DataFirstRoutingRouteImport.update({
   id: '/data-first-routing',
@@ -41,27 +44,49 @@ const UsersIndexRoute = UsersIndexRouteImport.update({
   path: '/users/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TenantsIndexRoute = TenantsIndexRouteImport.update({
+  id: '/tenants/',
+  path: '/tenants/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UsersUserIdRoute = UsersUserIdRouteImport.update({
   id: '/users/$userId',
   path: '/users/$userId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TenantsTenantSlugRoute = TenantsTenantSlugRouteImport.update({
+  id: '/tenants/$tenantSlug',
+  path: '/tenants/$tenantSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TenantsTenantSlugMembersRoute =
+  TenantsTenantSlugMembersRouteImport.update({
+    id: '/members',
+    path: '/members',
+    getParentRoute: () => TenantsTenantSlugRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRoute
   '/data-first-routing': typeof DataFirstRoutingRoute
+  '/tenants/$tenantSlug': typeof TenantsTenantSlugRouteWithChildren
   '/users/$userId': typeof UsersUserIdRoute
+  '/tenants/': typeof TenantsIndexRoute
   '/users/': typeof UsersIndexRoute
+  '/tenants/$tenantSlug/members': typeof TenantsTenantSlugMembersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRoute
   '/data-first-routing': typeof DataFirstRoutingRoute
+  '/tenants/$tenantSlug': typeof TenantsTenantSlugRouteWithChildren
   '/users/$userId': typeof UsersUserIdRoute
+  '/tenants': typeof TenantsIndexRoute
   '/users': typeof UsersIndexRoute
+  '/tenants/$tenantSlug/members': typeof TenantsTenantSlugMembersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,8 +94,11 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRoute
   '/data-first-routing': typeof DataFirstRoutingRoute
+  '/tenants/$tenantSlug': typeof TenantsTenantSlugRouteWithChildren
   '/users/$userId': typeof UsersUserIdRoute
+  '/tenants/': typeof TenantsIndexRoute
   '/users/': typeof UsersIndexRoute
+  '/tenants/$tenantSlug/members': typeof TenantsTenantSlugMembersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -79,24 +107,33 @@ export interface FileRouteTypes {
     | '/about'
     | '/dashboard'
     | '/data-first-routing'
+    | '/tenants/$tenantSlug'
     | '/users/$userId'
+    | '/tenants/'
     | '/users/'
+    | '/tenants/$tenantSlug/members'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/dashboard'
     | '/data-first-routing'
+    | '/tenants/$tenantSlug'
     | '/users/$userId'
+    | '/tenants'
     | '/users'
+    | '/tenants/$tenantSlug/members'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/dashboard'
     | '/data-first-routing'
+    | '/tenants/$tenantSlug'
     | '/users/$userId'
+    | '/tenants/'
     | '/users/'
+    | '/tenants/$tenantSlug/members'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,7 +141,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   DashboardRoute: typeof DashboardRoute
   DataFirstRoutingRoute: typeof DataFirstRoutingRoute
+  TenantsTenantSlugRoute: typeof TenantsTenantSlugRouteWithChildren
   UsersUserIdRoute: typeof UsersUserIdRoute
+  TenantsIndexRoute: typeof TenantsIndexRoute
   UsersIndexRoute: typeof UsersIndexRoute
 }
 
@@ -145,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tenants/': {
+      id: '/tenants/'
+      path: '/tenants'
+      fullPath: '/tenants/'
+      preLoaderRoute: typeof TenantsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/users/$userId': {
       id: '/users/$userId'
       path: '/users/$userId'
@@ -152,15 +198,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsersUserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tenants/$tenantSlug': {
+      id: '/tenants/$tenantSlug'
+      path: '/tenants/$tenantSlug'
+      fullPath: '/tenants/$tenantSlug'
+      preLoaderRoute: typeof TenantsTenantSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tenants/$tenantSlug/members': {
+      id: '/tenants/$tenantSlug/members'
+      path: '/members'
+      fullPath: '/tenants/$tenantSlug/members'
+      preLoaderRoute: typeof TenantsTenantSlugMembersRouteImport
+      parentRoute: typeof TenantsTenantSlugRoute
+    }
   }
 }
+
+interface TenantsTenantSlugRouteChildren {
+  TenantsTenantSlugMembersRoute: typeof TenantsTenantSlugMembersRoute
+}
+
+const TenantsTenantSlugRouteChildren: TenantsTenantSlugRouteChildren = {
+  TenantsTenantSlugMembersRoute: TenantsTenantSlugMembersRoute,
+}
+
+const TenantsTenantSlugRouteWithChildren =
+  TenantsTenantSlugRoute._addFileChildren(TenantsTenantSlugRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   DashboardRoute: DashboardRoute,
   DataFirstRoutingRoute: DataFirstRoutingRoute,
+  TenantsTenantSlugRoute: TenantsTenantSlugRouteWithChildren,
   UsersUserIdRoute: UsersUserIdRoute,
+  TenantsIndexRoute: TenantsIndexRoute,
   UsersIndexRoute: UsersIndexRoute,
 }
 export const routeTree = rootRouteImport

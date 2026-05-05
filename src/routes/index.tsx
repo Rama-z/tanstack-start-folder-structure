@@ -50,6 +50,7 @@ function HomePage() {
         <NavCard to="/dashboard" title="📊 Dashboard" desc="Contoh halaman dashboard" />
         <NavCard to="/data-first-routing" title="🚀 Data-First Routing" desc="Konsep routing TanStack Start" />
         <NavCard to="/users" title="👥 Dynamic Routes" desc="Demo dynamic routing $userId" />
+        <NavCard to="/tenants" title="🏢 Multi-Tenant" desc="Dynamic routes + role/tenant" />
         <NavCard to="/about" title="ℹ️ About" desc="Info tentang project" />
       </nav>
 
