@@ -9,9 +9,14 @@
  *   - Menjaga konsistensi warna, spacing, typography
  *   - Memudahkan perubahan theme (light/dark)
  *   - Single source of truth untuk design system
+ *
+ * Dark Mode:
+ *   Menggunakan class `.dark` pada <html>.
+ *   Semua variabel warna di-override dalam .dark selector.
  * ============================================================
  */
 
+/* ============== LIGHT THEME (Default) ============== */
 :root {
   /* === Colors === */
   --color-primary: #6366f1;
@@ -62,4 +67,38 @@
   --transition-fast: 150ms ease;
   --transition-normal: 200ms ease;
   --transition-slow: 300ms ease;
+}
+
+/* ============== DARK THEME ============== */
+.dark {
+  /* === Colors (adjusted for dark backgrounds) === */
+  --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
+  --color-primary-light: #4f46e5;
+
+  --color-secondary: #34d399;
+  --color-secondary-hover: #6ee7b7;
+
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+  --color-info: #60a5fa;
+
+  /* === Backgrounds === */
+  --color-bg: #0b0f1a;
+  --color-bg-secondary: #111827;
+  --color-bg-card: #1e293b;
+
+  /* === Text === */
+  --color-text: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+
+  /* === Borders === */
+  --color-border: #1e293b;
+  --color-border-hover: #334155;
+
+  /* === Shadows (subtler on dark bg) === */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
 }

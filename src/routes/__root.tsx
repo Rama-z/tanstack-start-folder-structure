@@ -10,7 +10,8 @@
  *   - HTML document structure (<html>, <head>, <body>)
  *   - Meta tags (SEO)
  *   - Global CSS import
- *   - Provider wrappers (jika diperlukan)
+ *   - Theme toggle (dark mode)
+ *   - Anti-FOUC script (prevent flash saat load)
  * ============================================================
  */
 import type { ReactNode } from 'react'
@@ -20,6 +21,21 @@ import {
   HeadContent,
   Scripts,
 } from '@tanstack/react-router'
+import { ThemeToggle } from '~/shared/components/theme-toggle'
+
+/**
+ * Inline script yang dijalankan SEBELUM React hydrate.
+ * Mencegah "flash of light theme" jika user prefer dark mode.
+ */
+const themeInitScript = `
+(function() {
+  try {
+    var t = localStorage.getItem('app_theme');
+    var isDark = t === 'dark' || (!t || t === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (isDark) document.documentElement.classList.add('dark');
+  } catch(e) {}
+})();
+`
 
 export const Route = createRootRoute({
   head: () => ({
@@ -45,6 +61,7 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <RootDocument>
+      <ThemeToggle />
       <Outlet />
     </RootDocument>
   )
@@ -52,9 +69,10 @@ function RootComponent() {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
         {children}
